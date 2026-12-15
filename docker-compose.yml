@@ -16,21 +16,21 @@ services:
       timeout: 5s
       retries: 5
 
-  # api:
-  #   build: .
-  #   container_name: bookstore
-  #   environment:
-  #     DATABASE_HOST: bookstore_db
-  #     DATABASE_PORT: ${DATABASE_PORT}
-  #     DATABASE_NAME: ${DATABASE_NAME}
-  #     DATABASE_USER: ${DATABASE_USER}
-  #     DATABASE_PASSWORD: ${DATABASE_PASSWORD}
-  #   ports:
-  #     - "${PORT:-8000}:8000"
-  #   depends_on:
-  #     db:
-  #       condition: service_healthy
-  #   restart: unless-stopped
+  api:
+    build: .
+    container_name: bookstore
+    environment:
+      DATABASE_HOST: bookstore_db
+      DATABASE_PORT: ${DATABASE_PORT}
+      DATABASE_NAME: ${DATABASE_NAME}
+      DATABASE_USER: ${DATABASE_USER}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+    ports:
+      - "${PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   postgres_data:
